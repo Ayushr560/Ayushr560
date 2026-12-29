@@ -6,7 +6,7 @@
 <title>Ayush Raj, portfolio</title>
 <meta name="claude:search" content="A personal portfolio website for Ayush Raj, a finance and strategy professional. It shows six working products with live demos, a funnel chart of one job-search run, finance work and how the products are built. White page, red opening band, phone screenshots. Also called a product portfolio or personal site.">
 <meta name="description" content="Six working products by Ayush Raj: a cash-on-delivery decision lab, a cohort tracker, a job-matching agent, a family health record, a daily learning app and a personal organiser. Each has a live demo.">
-<meta property="og:title" content="Ayush Raj, portfolio"><meta property="og:description" content="Finance and strategy, with six working products you can open and try."><meta property="og:image" content="https://ayushr560.github.io/Ayushr560/img/jobs.webp">
+<meta property="og:title" content="Ayush Raj, portfolio"><meta property="og:description" content="Finance and strategy, with working products you can open and try."><meta property="og:image" content="https://ayushr560.github.io/Ayushr560/img/jobs.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
 <style>
@@ -35,12 +35,13 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:16px}footer
 </head>
 <body>
 <nav class="w" aria-label="Main"><b>Ayush Raj</b><a href="#start">Start here</a><a href="#cod">Products</a><a href="#finance">Finance work</a><a href="#how">How I build</a><a href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a><a data-gh="" hidden>GitHub</a></nav>
-<header class="hero"><div class="w"><div class="t"><h1>Finance and strategy, with products you can open and try</h1><p>I have an MBA in Finance from IIM Kozhikode and work in FP&amp;A. I also build tools for problems I meet myself. Six projects are here, and each one opens in your browser.</p><div class="btns"><a class="btn" href="#start">Start here</a><a class="btn o" href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a></div></div><div class="pair" aria-hidden="true"><div class="ph"><img src="img/jobs.webp" alt="" width="780" height="1688"></div><div class="ph"><img src="img/health.webp" alt="" width="780" height="1688"></div></div></div></header>
+<header class="hero"><div class="w"><div class="t"><h1>Finance and strategy, with products you can open and try</h1><p>I have an MBA in Finance from IIM Kozhikode and work in FP&amp;A. I also build tools for problems I meet myself. Every project here opens in your browser.</p><div class="btns"><a class="btn" href="#start">Start here</a><a class="btn o" href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a></div></div><div class="pair" aria-hidden="true"><div class="ph"><img src="img/jobs.webp" alt="" width="780" height="1688"></div><div class="ph"><img src="img/health.webp" alt="" width="780" height="1688"></div></div></div></header>
 <main class="w">
 <section class="s" id="start"><h2>Where to start</h2><ul class="r">
 <li><b>E-commerce and payments products</b><a href="#cod">Cash-on-delivery decision lab</a><span>A product brief, a test plan and a model of the money</span></li>
 <li><b>AI and data products</b><a href="#jobs">Job-matching agent</a><span>Where the AI is used, where it is not, and one real run</span></li>
 <li><b>Solving a problem for real users</b><a href="#cohort">Cohort tracker</a><span>Who is free for a company talk, and whose turn it is</span></li>
+<li><b>Fintech, risk and data</b><a href="projects/fraud-detection/">Card fraud detection</a><span>What it costs to catch one more fraud</span></li>
 <li><b>Consumer products</b><a href="#health">Family Vitals</a><span>What I left out, and why</span></li>
 <li><b>M&amp;A, strategy and finance</b><a href="projects/case-studies/">Case studies</a><span>The HDFC merger, a travel product and a solar business, with numbers you can change</span></li></ul></section>
 
@@ -81,10 +82,12 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:16px}footer
 <div><dt>Choices I made</dt><dd>Before choosing what to build next, I had it reviewed from the view of seven kinds of user and loaded with 600 tasks. That review put fixing date typing ahead of new sections, and ruled out points, badges and AI summaries.</dd></div></dl>
 <div class="btns"><a class="btn" href="projects/my-space/">Open the demo</a><a class="btn o" data-gh="my-space" hidden>View the code</a></div></div><div class="ph"><img src="img/space.webp" loading="lazy" alt="The home screen, with tasks for today and one goal" width="780" height="1688"></div></section>
 
-<section class="s" id="finance"><h2>Finance and data work</h2><div class="g">
-<div><h3>Valuation of FSN E-Commerce Ventures (Nykaa), 2025</h3><p>Valued the listed company with DCF, relative valuation and real options, as part of a group of four. <a href="projects/nykaa-valuation/">See the valuation, and a later test of it</a>.</p></div>
-<div><h3>Finding fraudulent transactions, 2023</h3><p>Reached 93% recall with machine learning on 0.28 million transactions.</p></div>
-<div><h3>Sales analytics in SQL and Tableau, 2023</h3><p>Tracked more than five sales measures from over 0.15 million records in interactive dashboards.</p></div></div></section>
+<section class="s" id="finance"><h2>Finance, data and machine learning</h2><p>Each one opens as a live page, with the code on GitHub.</p><div class="g">
+<div><h3><a href="projects/fraud-detection/">Card fraud detection</a></h3><p>A model trained on 283,726 real card payments. It catches 93% of fraud, or 85% with far fewer false alarms, and shows what each choice costs.</p></div>
+<div><h3><a href="projects/sales-analytics/">Grocery sales in SQL</a></h3><p>Six queries on 1.47 million sales lines from a teaching dataset. One household in five brings in more than half the sales.</p></div>
+<div><h3><a href="projects/variance-engine/">Budget variance engine</a></h3><p>Python that explains why profit missed the budget, checks that the causes add up, and drafts the comment.</p></div>
+<div><h3><a href="projects/nykaa-valuation/">Valuation of Nykaa</a></h3><p>DCF, relative valuation and real options, from a group of four. A later test shows that 99% of the value rests on one number.</p></div>
+<div><h3><a href="projects/self-checkout/">QR self-checkout</a></h3><p>A 2022 design for small supermarkets. Try it as a shopper, then test its target of 30% less waiting.</p></div></div></section>
 
 <section class="s" id="competitions"><h2>Case competitions</h2><p>National finals, campus wins and one runner-up finish, all in teams. I worked on the strategy, the finance and the design of our decks.</p><div class="btns" style="margin-top:22px"><a class="btn" href="projects/case-studies/">Open three of the cases</a></div><div class="g">
 <div><h3>MMT Young Turks Business Challenge, 2025</h3><p>National finalist, among more than 1,300 teams. We planned how MakeMyTrip could grow intercity cab booking.</p></div>

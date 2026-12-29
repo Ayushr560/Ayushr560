@@ -1,0 +1,49 @@
+month,product,units,price,unit_cost
+Jan,Mixer,4791,2300,1574
+Jan,Kettle,7923,860,620
+Jan,Air cooler,494,7301,5349
+Jan,Iron,5873,1092,784
+Feb,Mixer,4616,2321,1648
+Feb,Kettle,9465,913,642
+Feb,Air cooler,819,7018,5286
+Feb,Iron,6722,1120,826
+Mar,Mixer,5291,2409,1590
+Mar,Kettle,7975,889,603
+Mar,Air cooler,2482,7339,5249
+Mar,Iron,6004,1125,805
+Apr,Mixer,5619,2378,1577
+Apr,Kettle,8938,886,607
+Apr,Air cooler,3382,7308,5018
+Apr,Iron,5581,1100,784
+May,Mixer,5109,2346,1658
+May,Kettle,8015,885,609
+May,Air cooler,3996,6999,5161
+May,Iron,6747,1073,804
+Jun,Mixer,4609,2292,1551
+Jun,Kettle,9319,899,611
+Jun,Air cooler,2554,6942,5209
+Jun,Iron,5575,1106,827
+Jul,Mixer,5466,2464,1522
+Jul,Kettle,8229,925,640
+Jul,Air cooler,1305,7383,5283
+Jul,Iron,6865,1071,778
+Aug,Mixer,4656,2353,1653
+Aug,Kettle,8326,856,600
+Aug,Air cooler,678,7291,5164
+Aug,Iron,5987,1054,833
+Sep,Mixer,4753,2291,1527
+Sep,Kettle,7954,904,606
+Sep,Air cooler,522,7123,5112
+Sep,Iron,7164,1056,802
+Oct,Mixer,5025,2470,1586
+Oct,Kettle,8121,885,600
+Oct,Air cooler,436,6983,5406
+Oct,Iron,6887,1089,767
+Nov,Mixer,4800,2320,1551
+Nov,Kettle,9558,865,601
+Nov,Air cooler,496,7166,5453
+Nov,Iron,6175,1124,810
+Dec,Mixer,5479,2375,1532
+Dec,Kettle,8051,918,647
+Dec,Air cooler,660,7034,5300
+Dec,Iron,6834,1102,822

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card fraud: what 93% recall costs</title>
+<meta name="description" content="A fraud model trained on 283,726 real card payments, with the price of each extra fraud it catches.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="https://ayushr560.github.io/Ayushr560/">Ayush Raj</a><a href="https://github.com/Ayushr560/Ayushr560/tree/main/projects/fraud-detection">Code</a></nav>
+<header class="top"><div class="w"><h1>Catching 93% of fraud is the easy part</h1><p>The hard part is how many honest customers you bother to do it. This model learns from real, anonymous card payments and shows the price of each extra fraud it catches.</p><ul class="res"><li><b>283,726 payments</b>after repeats are removed; 473 are fraud</li><li><b>93% caught</b>but only 1 alert in 94 is a real fraud</li><li><b>85% caught</b>with 1 alert in 5 a real fraud</li></ul></div></header>
+<main class="w">
+<section><h2>Choose how careful to be</h2>
+<p>The model ranks the newest 56,746 payments from most to least risky. You decide how many a team should check. There are 74 frauds in there.</p>
+<div class="ctl"><div class="in"><label for="n">Payments checked</label><output id="no"></output><input type="range" id="n" min="0" max="17" step="1" value="6"></div><div class="in"><label for="c">Cost of one check</label><output id="co"></output><input type="range" id="c" min="0" max="10" step="0.5" value="2"></div></div>
+<p id="ans" aria-live="polite"></p>
+<ul class="bars" id="b" style="max-width:760px"></ul>
+<p class="note">Money saved is the value of the frauds caught, minus the cost of the checks. The cost of a check is my assumption; the payments and amounts are from the data.</p></section>
+<section><h2>What I learned</h2>
+<ol><li><b>Accuracy is useless here.</b> Only 1 payment in 600 is fraud, so a model that never raises an alarm is 99.8% accurate.</li><li><b>High recall can lose money.</b> Going from 85% to 93% caught 6 more frauds and needed about 6,200 more checks.</li><li><b>The simple model won.</b> Logistic regression beat a random forest on the validation payments, 0.773 against 0.764 in average precision, and it is easier to explain to a customer or a regulator.</li><li><b>Test on the future.</b> I train on the oldest payments and test on the newest, because that is how it would run in real life. Mixing them makes results look better than they are.</li></ol></section>
+<section><h2>Limits</h2><p>The payments cover two days in September 2013, and the bank hid what most columns mean. With 74 frauds in the test, one large fraud moves the money figure a lot.</p>
+<p class="note">I first did this project in 2023, with 93% recall. I no longer have that code, so I rebuilt it with Claude in December 2026. These are the results of the new version. Data: Machine Learning Group, Université Libre de Bruxelles.</p></section>
+</main>
+<footer><div class="w"><a href="https://ayushr560.github.io/Ayushr560/">Back to the portfolio</a></div></footer>
+<script src="curve.js"></script>
+<script>
+const $ = id => document.getElementById(id), f = n => n.toLocaleString('en-US').replace('-', '−');
+function draw() {
+  const [checked, caught, amount] = CURVE[$('n').value], cost = +$('c').value;
+  const net = Math.round(amount - checked * cost), wrong = checked - caught;
+  $('no').textContent = f(checked); $('co').textContent = '€' + cost;
+  $('ans').textContent = `Catches ${caught} of ${TEST[1]} frauds, and ${f(wrong)} honest payments get checked too. ` + (net >= 0 ? `Saves €${f(net)}.` : `Loses €${f(-net)}.`);
+  const rows = [['Frauds caught', caught / TEST[1], Math.round(100 * caught / TEST[1]) + '%'], ['Alerts that are really fraud', caught / checked, (100 * caught / checked).toFixed(caught / checked < .1 ? 1 : 0) + '%'], ['Fraud money stopped', amount / TEST[2], Math.round(100 * amount / TEST[2]) + '%']];
+  $('b').innerHTML = rows.map(([t, w, v]) => `<li><span>${t}</span><b>${v}</b><div><i style="left:0;width:${100 * w}%"></i></div></li>`).join('');
+}
+$('n').oninput = $('c').oninput = draw; draw();
+</script>
+</body>
+</html>

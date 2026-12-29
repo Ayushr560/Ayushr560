@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grocery sales in SQL</title>
+<meta name="description" content="Six SQL queries on 1.47 million grocery sales lines, and a dashboard that answers one question.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="https://ayushr560.github.io/Ayushr560/">Ayush Raj</a><a href="https://github.com/Ayushr560/Ayushr560/tree/main/projects/sales-analytics">Code</a></nav>
+<header class="top"><div class="w"><h1>One shopper in five brings in more than half the sales</h1><p>I used SQL on a year of grocery shopping to answer one question: who should the shop look after first?</p><ul class="res"><li><b>1.47 million</b>sales lines in one year</li><li><b>155,762</b>shopping trips</li><li><b>2,469</b>households</li></ul></div></header>
+<main class="w">
+<section><h2>Who brings in the money</h2>
+<p>Split the households into five equal groups by what they spend. The top group brings in 54.6% of sales. The bottom group brings in 1.9%.</p>
+<ul class="bars" id="groups" style="max-width:760px"></ul>
+<p>They do spend more on each trip, about 2.3 times as much. The bigger difference is that they come 13 times as often. So the first thing I would test is how to win one more visit, before trying to grow the basket.</p></section>
+<section><h2>Sales by month</h2>
+<div class="form"><label>Department<select id="dep"></select></label></div>
+<div class="tiles" id="tiles"></div>
+<ul class="bars" id="months" style="max-width:760px"></ul></section>
+<section><h2>Two things to act on</h2><div class="two">
+<div><h3>Coupons: send fewer, better ones</h3><ul class="bars" id="camp"></ul><p>Type A campaigns get used far more often. The data does not say why, so test the difference before moving the budget.</p></div>
+<div><h3>Own brand: room in fresh food</h3><ul class="bars" id="own"></ul><p>More than a quarter of grocery sales are the shop’s own brand. In produce it is 13%, and in meat 5%.</p></div></div></section>
+<section><h2>About the data</h2><p>This is a teaching dataset called The Complete Journey, from the retail analytics company 84.51°. Its publishers say the shopping is simulated, so these are findings about the dataset and not about a real shop.</p>
+<p class="note">My first version of this project, in 2023, used MySQL and Tableau on another set of more than 0.15 million records. I no longer have those files, so I rebuilt it with Claude in December 2026, using DuckDB and this page.</p></section>
+</main>
+<footer><div class="w"><a href="https://ayushr560.github.io/Ayushr560/">Back to the portfolio</a></div></footer>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id), f = n => Math.round(n).toLocaleString('en-US');
+const NAMES = { 'DRUG GM': 'Health and home', 'MEAT-PCKGD': 'Packaged meat', MISCELLANEOUS: 'Other', PASTRY: 'Bakery', NUTRITION: 'Health food' };
+const nice = d => NAMES[d] || d[0] + d.slice(1).toLowerCase();
+const bars = (id, rows, max) => $(id).innerHTML = rows.map(([t, n, v]) => `<li><span>${t}</span><b>${v}</b><div><i style="left:0;width:${100 * n / (max || Math.max(...rows.map(r => r[1])))}%"></i></div></li>`).join('');
+
+bars('groups', DATA.customer_groups.map((g, i) => [['Top fifth', 'Second', 'Middle', 'Fourth', 'Bottom fifth'][i] + `: ${g.avg_visits} visits a year, $${g.avg_basket.toFixed(0)} each`, g.share_pct, g.share_pct + '%']));
+bars('camp', DATA.coupon_campaigns.map(c => [`${c.campaign_type}, sent ${f(c.households_sent)} times`, c.used_pct, c.used_pct + '% used']));
+bars('own', DATA.departments.filter(d => ['GROCERY', 'MEAT-PCKGD', 'DELI', 'PRODUCE', 'DRUG GM', 'MEAT'].includes(d.department)).sort((a, b) => b.own_brand_pct - a.own_brand_pct).map(d => [nice(d.department), d.own_brand_pct, d.own_brand_pct + '%']));
+
+$('dep').add(new Option('All departments', ''));
+for (const d of DATA.departments) $('dep').add(new Option(nice(d.department), d.department));
+const label = m => new Date(m + '-15').toLocaleString('en-US', { month: 'long' });
+function draw() {
+  const dep = $('dep').value, rows = dep ? DATA.department_by_month.filter(r => r.department === dep) : DATA.monthly_sales;
+  const total = rows.reduce((s, r) => s + r.sales, 0), best = rows.reduce((a, b) => b.sales > a.sales ? b : a);
+  $('tiles').innerHTML = [['$' + f(total), 'sales in the year'], [(100 * total / DATA.total.sales).toFixed(0) + '%', 'of all sales'], [label(best.month), 'best month']].map(([b, t]) => `<div><b>${b}</b>${t}</div>`).join('');
+  bars('months', rows.map(r => [label(r.month), r.sales, '$' + f(r.sales)]));
+}
+$('dep').onchange = draw; draw();
+</script>
+</body>
+</html>

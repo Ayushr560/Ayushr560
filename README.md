@@ -12,11 +12,15 @@ Finance and strategy, with working products to show for it. MBA in Finance, IIM 
 | AI and data products | **[Job-matching agent](projects/job-matching-agent)** | One real run, from 184,963 openings to 1. [Demo](https://ayushr560.github.io/Ayushr560/projects/job-matching-agent/app/) |
 | Strategy and M&A | **[Case studies](projects/case-studies)** | Merger math on HDFC, a travel product and a solar business. [Live page](https://ayushr560.github.io/Ayushr560/projects/case-studies/) |
 | A problem solved for real users | **[Cohort tracker](projects/cohort-tracker)** | Who is free, and whose turn it is. [Try it](https://ayushr560.github.io/Ayushr560/projects/cohort-tracker/) |
+| Fintech and machine learning | **[Card fraud detection](projects/fraud-detection)** | What it costs to catch one more fraud. [Try it](https://ayushr560.github.io/Ayushr560/projects/fraud-detection/) |
+| Data and SQL | **[Grocery sales in SQL](projects/sales-analytics)** | Six queries and a [dashboard](https://ayushr560.github.io/Ayushr560/projects/sales-analytics/) |
+| FP&A | **[Budget variance engine](projects/variance-engine)** | Why profit missed the budget. [Try it](https://ayushr560.github.io/Ayushr560/projects/variance-engine/) |
 | Valuation | **[Nykaa, and testing the answer](projects/nykaa-valuation)** | One assumption that carries 99% of the value. [Live page](https://ayushr560.github.io/Ayushr560/projects/nykaa-valuation/) |
 | Consumer products | **[Family Vitals](projects/family-vitals)** | What was left out, and why. [Demo](https://ayushr560.github.io/Ayushr560/projects/family-vitals/) |
 
 ## Also here
 
+- **[QR self-checkout](projects/self-checkout)**: a 2022 design, with a queue simulation that tests it. [Demo](https://ayushr560.github.io/Ayushr560/projects/self-checkout/)
 - **[My Learning](projects/my-learning)**: one short lesson a day, with recall and spaced review. [Demo](https://ayushr560.github.io/Ayushr560/projects/my-learning/)
 - **[My Space](projects/my-space)**: tasks, goals, ideas and records in one quiet app. [Demo](https://ayushr560.github.io/Ayushr560/projects/my-space/)
 

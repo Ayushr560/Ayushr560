@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan, pay and walk out</title>
+<meta name="description" content="A self-checkout idea for small supermarkets, with a working phone demo and a queue simulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="https://ayushr560.github.io/Ayushr560/">Ayush Raj</a><a href="https://github.com/Ayushr560/Ayushr560/tree/main/projects/self-checkout">Code</a></nav>
+<header class="top"><div class="w"><h1>Scan, pay and walk out</h1><p>In 2022, as an engineering student at JNU, I designed a QR self-checkout for small supermarkets. The target was 30% less waiting. This page lets you try the idea and test that target.</p><ul class="res"><li><b>30% less waiting</b>was the design target</li><li><b>About 1 shopper in 25</b>using it is enough on a busy evening, in the simulation</li></ul></div></header>
+<main class="w">
+<section><h2>Try it as a shopper</h2><p>Scan the code on the shelf, put the item in your bag and pay on your phone. Tap to scan:</p>
+<div class="phone"><b>Your basket</b><ul id="shop"></ul><p id="tot" style="margin:0 0 14px;font-weight:700"></p><button class="go" id="pay" disabled>Pay</button><p id="pass" aria-live="polite" style="font-size:16px"></p></div></section>
+<section><h2>Test it as the shop</h2><p>The simulation runs 200 busy evenings of four hours. Shoppers using the app only stop for a quick look at the exit, and about one in seven gets a longer bag check.</p>
+<div class="ctl"><div class="in"><label for="q">Shoppers who use it</label><output id="qo"></output><input type="range" id="q" min="0" max="60" step="1" value="10"></div><div class="in"><label for="h">Shoppers an hour</label><output id="ho"></output><input type="range" id="h" min="60" max="130" step="5" value="100"></div><div class="in"><label for="k">Checkout counters</label><output id="ko"></output><input type="range" id="k" min="2" max="6" step="1" value="3"></div></div>
+<p class="big" id="w" aria-live="polite"></p><p id="wt"></p>
+<ul class="bars" id="cmp" style="max-width:760px"></ul></section>
+<section><h2>What the test shows</h2>
+<ol><li><b>The target is reachable.</b> When counters are almost full, taking a few shoppers out of the queue helps everyone behind them.</li><li><b>It only matters when the shop is busy.</b> Set 60 shoppers an hour and there is almost no queue to remove.</li><li><b>One more counter does the same job.</b> At 100 shoppers an hour, a fourth counter cuts the wait as much as three shoppers in ten using the app. The app makes sense where there is no space or staff for that counter.</li></ol></section>
+<section><h2>What I would find out next</h2><p>How many shoppers would really use it, how much goes missing without a cashier, and whether shelf codes stay correct when prices change. The original design also aimed for 40% better stock management, which this page does not test.</p>
+<p class="note">Rebuilt with Claude in December 2026 from my 2022 design. Scan time (4 seconds), payment time (45 seconds) and check times are assumptions, not measurements from a shop.</p></section>
+</main>
+<footer><div class="w"><a href="https://ayushr560.github.io/Ayushr560/">Back to the portfolio</a></div></footer>
+<script src="checkout.js"></script>
+</body>
+</html>

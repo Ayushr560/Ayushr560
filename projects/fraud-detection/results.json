@@ -1,0 +1,28 @@
+{
+  "model": "logistic regression",
+  "validation": {
+    "logistic regression": 0.773,
+    "random forest": 0.764
+  },
+  "test_average_precision": 0.747,
+  "test_payments": 56746,
+  "test_frauds": 74,
+  "test_fraud_amount": 7728,
+  "review_cost": 2,
+  "best_for_money": {
+    "threshold": 0.89,
+    "flagged": 288,
+    "caught": 63,
+    "recall": 0.851,
+    "precision": 0.219,
+    "money_saved": 5360
+  },
+  "high_recall": {
+    "threshold": 0.1805,
+    "flagged": 6520,
+    "caught": 69,
+    "recall": 0.932,
+    "precision": 0.011,
+    "money_saved": 6379
+  }
+}
