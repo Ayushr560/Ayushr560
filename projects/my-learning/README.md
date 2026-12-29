@@ -1,6 +1,6 @@
 # My Learning
 
-One short lesson a day, then recall it, explain it and meet it again later.
+One short lesson a day, then recall it, explain it and meet it again later. [Open the demo](https://ayush-raj-iimk.netlify.app/projects/my-learning/)
 
 - Each lesson ends with a quick check and a "teach it back" box.
 - Finishing a lesson writes a linked note and adds flashcards on the FSRS schedule.

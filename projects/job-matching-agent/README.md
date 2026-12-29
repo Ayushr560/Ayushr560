@@ -1,6 +1,6 @@
 # Job-matching agent
 
-Reads company career pages every morning and keeps only the few openings worth a person's time.
+Reads company career pages every morning and keeps only the few openings worth a person's time. [Open the demo](https://ayush-raj-iimk.netlify.app/projects/job-matching-agent/app/)
 
 ## One real run, 29 December 2026
 

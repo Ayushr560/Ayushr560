@@ -2,6 +2,8 @@
 
 Finance and strategy, with working products to show for it. MBA in Finance, IIM Kozhikode. I work in FP&A.
 
+**[Open the portfolio: working demos in your browser](https://ayush-raj-iimk.netlify.app)**
+
 | Project | What it does |
 | --- | --- |
 | [Job-matching agent](projects/job-matching-agent) | Reads company career pages each morning and keeps the few openings that fit |
