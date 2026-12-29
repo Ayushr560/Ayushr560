@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three big cases, tested again</title>
+<meta name="description" content="Team case work on intercity cabs, the HDFC merger and solar on public land, with a later check of the numbers behind each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--bg:#fff;--grey:#5c5c5c;--line:#d9d9d9;--grid:#e7e7e7;--axis:#8c8c8c;--red:#d9002a;--allow:#257de0;--confirm:#f47230;--nudge:#00b894;--advance:#f2a600;--bar:#257de0}
+@media(prefers-color-scheme:dark){:root{--ink:#f4f4f4;--bg:#191919;--grey:#a8a8a8;--line:#3a3a3a;--grid:#303030;--axis:#8a8a8a;--red:#ff4d63;--allow:#338ced;--confirm:#e76624;--nudge:#00a888;--advance:#d28e05;--bar:#338ced}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}h1{font-size:clamp(34px,5vw,56px);max-width:17ch}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:18px;margin:0}
+p{margin:14px 0 0;max-width:68ch}a{color:inherit;text-underline-offset:3px}a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible,#lines:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:18px;font-size:16px}nav a:first-child{margin-right:auto;font-weight:700}nav a{padding-block:6px}
+header{padding-block:clamp(20px,4vw,48px)}header p{font-size:20px}
+section{border-top:6px solid var(--ink);padding-block:clamp(30px,4vw,52px)}
+table{border-collapse:collapse;font-size:16px;margin-top:18px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:bottom}th:first-child,td:first-child{text-align:left}th{font-weight:600}td.top{font-weight:800}.sc{overflow-x:auto}
+.lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px 56px;margin-top:26px;align-items:start}
+.in{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:16px;margin-bottom:12px}.in input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--red)}output{font-weight:700;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:3px;background:none;color:inherit;cursor:pointer}
+#rule{font-size:22px;font-weight:700;line-height:1.35;margin-top:0}
+.bars{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}.bars li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:16px}.bars div{grid-column:1/-1;position:relative;height:14px}.bars i{position:absolute;inset-block:0;background:var(--bar);border-radius:0 4px 4px 0}.bars i.neg{border-radius:4px 0 0 4px}.bars b{font-variant-numeric:tabular-nums}.bars .pick span{font-weight:700}
+.note{font-size:15px;color:var(--grey)}.fig{margin-top:36px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:10px}.k{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px;background:var(--c)}
+.c-allow{--c:var(--allow)}.c-confirm{--c:var(--confirm)}.c-nudge{--c:var(--nudge)}.c-advance{--c:var(--advance)}
+.plot{position:relative;margin-top:8px}#lines{touch-action:pan-y}svg{display:block}svg text{fill:var(--grey);font:14px Archivo,Helvetica,Arial,sans-serif}.grid{stroke:var(--grid)}.zero{stroke:var(--axis)}.hair{stroke:var(--axis)}.ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}
+#tip{position:absolute;top:8px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:14px;pointer-events:none;white-space:nowrap}
+details{margin-top:12px}summary{cursor:pointer;min-height:32px;font-size:16px}
+.calc{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:20px}.calc label{display:grid;gap:4px;font-size:16px;align-content:end}.calc input{font:inherit;width:170px;height:46px;padding:0 12px;border:1px solid var(--axis);border-radius:3px;background:none;color:inherit}#size{font-size:26px;font-weight:800;margin-top:22px}
+ol,ul.t{padding-left:22px;max-width:68ch}ol li,ul.t li{margin-top:10px}footer{border-top:1px solid var(--line);padding-block:26px;font-size:16px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.lab .out{order:-1}}
+.bars i.mk{background:var(--axis)}.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px;margin-top:22px;max-width:760px}.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;margin-top:18px;font-variant-numeric:tabular-nums}@media(max-width:700px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.top{background:#d9002a;color:#fff;padding-block:clamp(36px,6vw,76px)}.top p{font-size:20px;margin-top:20px}.top .sm{font-size:17px}.res{list-style:none;padding:0;margin:32px 0 28px;display:flex;flex-wrap:wrap;gap:22px 56px}.res li{max-width:300px}.res b{display:block;font-size:clamp(24px,3vw,32px);font-stretch:112%;font-weight:800;line-height:1.15}main>section:first-child{border-top:0}
+</style>
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="https://ayushr560.github.io/Ayushr560/">Ayush Raj</a><a href="#mmt">Travel</a><a href="#hdfc">Merger</a><a href="#renew">Energy</a></nav>
+<header class="top"><div class="w"><h1>Three big cases, tested again</h1>
+<p>Three team cases from my MBA at IIM Kozhikode: a travel product, a bank merger and a solar business. I worked on the strategy, the finance and the design of each deck.</p>
+<ul class="res"><li><b>National finalist</b>MMT Young Turks 2025, among more than 1,300 teams</li><li><b>Campus winner</b>ReNew ReLead 8.0, 2025</li></ul>
+<p class="sm">In December 2026 I went back to the numbers behind each case. You can change them below and see whether our answer still holds.</p></div></header>
+<main class="w">
+
+
+<section id="mmt"><h2>Getting people to book intercity cabs online</h2>
+<p><b>MMT Young Turks Business Challenge 2025, national finalist among more than 1,300 teams.</b> The task was to grow intercity cab booking for MakeMyTrip.</p>
+<p>We asked travellers why they still phone a driver. The habit is offline, and trust is the reason:</p>
+<ul class="bars" id="res" style="max-width:760px"></ul>
+<p>So we put trust first: verified drivers, live tracking, a clear fare, and a person to call before paying. Multi-stop trips and loyalty came later. Price per kilometre was left out of the first version, because drivers were not ready to accept it.</p>
+<h3 style="margin-top:36px">The check: can the funnel deliver the target?</h3>
+<p>We aimed for 15% of the 36 million cab trips a year that people would book online. We also assumed that 10% of people reached show interest, 16.5% of those build a trip, and 9% of those start a booking (the middle of each range). Those two parts do not fit together. Try it:</p>
+<div class="ctl"><div class="in"><label for="s">Share of trips won in a year</label><output id="so"></output><input type="range" id="s" min="1" max="20" step="1" value="15"></div><div class="in"><label for="b">Built trips that start a booking</label><output id="bo"></output><input type="range" id="b" min="5" max="70" step="1" value="9"></div></div>
+<p class="big" id="m" aria-live="polite"></p><p id="mt"></p>
+<p>Two changes would make the plan hold. The first is a smaller target: ₹150 crore of commission over two years needs about 7% of trips a year, not 15%, if a trip is 150 km at ₹16 a km and the platform keeps 12%. The second is to work on the step between a built trip and a booking before buying any reach. That is where the calls and driver details from the research belong, so it is the first thing to test.</p></section>
+
+<section id="hdfc"><h2>Did HDFC Bank pay the right price for HDFC?</h2>
+<p><b>Merger case study, 2025.</b> HDFC Bank took over its parent, the home lender HDFC Ltd., in July 2023 and paid in shares: 42 new bank shares for every 25 HDFC shares.</p>
+<p>Our case for the deal was customers. Seven in ten HDFC borrowers did not bank with HDFC Bank, and home loan customers keep five to seven times the deposits of other retail customers. The combined figures showed earnings per share rising by about 3%.</p>
+<h3 style="margin-top:36px">The check: how much room was there for error?</h3>
+<p>The share swap decides who gains. Change the number of shares paid, and the profit of the combined bank:</p>
+<div class="ctl"><div class="in"><label for="x">Bank shares paid for every 25</label><output id="xo"></output><input type="range" id="x" min="34" max="54" step="1" value="42"></div><div class="in"><label for="y">Change in combined profit</label><output id="yo"></output><input type="range" id="y" min="-10" max="10" step="0.5" value="0"></div></div>
+<p class="big" id="e" aria-live="polite"></p><p id="et"></p>
+<p>The gain disappears at 45 shares, or if combined profit falls by 2.5%. That is about ₹1,240 crore, roughly a tenth of a percentage point of margin on the combined loans. The case itself notes that the bank’s margin fell from above 4% to 3.4% after the merger. So the deal has to be judged on the new deposits and cross-selling it brings, and not on the first-year rise in earnings per share.</p>
+<p class="note">Profit and share counts are the pre-merger figures in the case. Bank shares already owned by HDFC Ltd., about 116 crore, are cancelled in the combined count.</p></section>
+
+<section id="renew"><h2>Solar power on railway tracks, airports and farms</h2>
+<p><b>ReNew ReLead 8.0, campus winner 2025.</b> The task was to find new commercial solar business for ReNew.</p>
+<p>We looked for land that is already public: panels between railway tracks, and solar with batteries at 72 airports. For homes without a roof, we designed an app where a tenant buys a share of a solar farm and gets credits on the electricity bill.</p>
+<h3 style="margin-top:36px">The check: what if the panels cost more?</h3>
+<p>The railway plan costs ₹1.25 crore a megawatt and turns profitable in year 4. The airport plan sells the same megawatt for ₹3.75 crore. If the railway project had to pay a price nearer to that, the result changes:</p>
+<div class="ctl"><div class="in"><label for="c">Cost of a megawatt</label><output id="co"></output><input type="range" id="c" min="1.25" max="3.75" step="0.25" value="1.25"></div></div>
+<p class="big" id="r" aria-live="polite"></p><p id="rt"></p>
+<div class="sc"><table><thead><tr><th>₹ crore</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th></tr></thead><tbody id="rr"></tbody></table></div>
+<p>The cost of a megawatt decides this project, so a supplier quote and a short pilot track should come before any national rollout.</p></section>
+
+<section><h2>About this work</h2><p>All three were joint team work, and I was one of three members each time. My part was strategy, finance and design. Survey figures come from our own research for the case. Companies and competitions are named only to say what the task was, and none of them has reviewed this page.</p></section>
+</main>
+<footer><div class="w"><a href="https://ayushr560.github.io/Ayushr560/">Back to the portfolio</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),n=(x,d=0)=>x.toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d}).replace('-','−');
+$('res').innerHTML=[['Find booking an intercity cab online tedious and confusing',82],['In smaller cities, rely on a relative’s recommendation',73],['Of people who do not use an app, doubt that the driver will arrive',60],['Want a person to confirm the booking',58],['Prefer to negotiate a fixed price by talking to someone',42]].map(([t,v])=>`<li><span>${t}</span><b>${v}%</b><div><i style="left:0;width:${v}%"></i></div></li>`).join('');
+function mmt(){const s=+$('s').value,b=+$('b').value,k=36e6*s/100,reach=k/(.10*.165*b/100),per=reach/196e6;
+$('so').textContent=s+'%';$('bo').textContent=b+'%';$('m').textContent=per>=1.5?Math.round(per)+' times a year':per>=.95?'About once a year':'Less than once a year';
+$('mt').textContent=`That is how often the app would have to reach every one of the 196 million working-age smartphone users in the plan, to get ${n(k/1e6,1)} million bookings.`}
+const add=[528,1478.4,2112,2112,2534.4];
+function ren(){const c=+$('c').value;let cum=0,t=0,p=[],q=[];for(const a of add){cum+=a;const y=cum*.24*8760*3000/1e7-a*c-cum*.03;t+=y;p.push(y);q.push(t)}
+const yrs=c/(.24*8760*3000/1e7-.03);$('co').textContent='₹'+n(c,2)+' crore';$('r').textContent=n(yrs,1)+' years';
+$('rt').textContent='That is how long each megawatt takes to pay back its cost. '+(t>0?`After five years the whole plan is ₹${n(t)} crore ahead.`:`After five years the whole plan is still ₹${n(-t)} crore behind.`);
+$('rr').innerHTML=[['Profit or loss',p],['Running total',q]].map(([l,a])=>`<tr><td>${l}</td>${a.map(v=>`<td>${n(v)}</td>`).join('')}</tr>`).join('')}
+$('s').oninput=$('b').oninput=mmt;$('c').oninput=ren;
+function mer(){const x=+$('x').value,y=+$('y').value,sh=554+181*x/25-(554+181*1.68-742),eps=49263*(1+y/100)/sh,base=35857/554,d=(eps/base-1)*100,t=n(Math.abs(d),1);
+$('xo').textContent=x;$('yo').textContent=(y>0?'+':'')+n(y,1)+'%';$('e').textContent=t==='0.0'?'No change':(d>0?'+':'−')+t+'%';
+$('et').textContent=`Change in earnings per share for HDFC Bank’s owners, from ₹${n(base,1)} to ₹${n(eps,1)}.`}
+$('x').oninput=$('y').oninput=mer;mmt();ren();mer();
+</script>
+</body>
+</html>

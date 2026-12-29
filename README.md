@@ -10,6 +10,7 @@ Finance and strategy, with working products to show for it. MBA in Finance, IIM 
 | --- | --- | --- |
 | E-commerce and payments products | **[Cash-on-delivery decision lab](projects/cod-decision-lab)** | [Product brief](projects/cod-decision-lab/PRD.md), [test plan](projects/cod-decision-lab/EXPERIMENT.md), [live lab](https://ayushr560.github.io/Ayushr560/projects/cod-decision-lab/) |
 | AI and data products | **[Job-matching agent](projects/job-matching-agent)** | One real run, from 184,963 openings to 1. [Demo](https://ayushr560.github.io/Ayushr560/projects/job-matching-agent/app/) |
+| Strategy and M&A | **[Case studies](projects/case-studies)** | Merger math on HDFC, a travel product and a solar business. [Live page](https://ayushr560.github.io/Ayushr560/projects/case-studies/) |
 | Consumer products | **[Family Vitals](projects/family-vitals)** | What was left out, and why. [Demo](https://ayushr560.github.io/Ayushr560/projects/family-vitals/) |
 
 ## Also here
@@ -19,9 +20,12 @@ Finance and strategy, with working products to show for it. MBA in Finance, IIM 
 
 ## Case competitions
 
+Team work, where I handled strategy, finance and design with my teammates. **[Three of the cases, with their numbers tested](https://ayushr560.github.io/Ayushr560/projects/case-studies/)**
+
 - National finalist, MMT Young Turks Business Challenge 2025 (more than 1,300 teams)
 - National finalist, Samagra 2024 (more than 700 teams)
 - Campus winner, ReNew ReLead 8.0 and Acuvon, 2025
+- College winner, CFA equity research competition
 - First runner-up, M&A Case Challenge, IIM Kozhikode, 2024
 
 The demos use made-up people and data. I build with Claude, an AI model: I set the problem and the requirements, use each version and decide what changes. Claude writes most of the code.
