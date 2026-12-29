@@ -17,4 +17,11 @@ Finance and strategy, with working products to show for it. MBA in Finance, IIM 
 - **[My Learning](projects/my-learning)**: one short lesson a day, with recall and spaced review. [Demo](https://ayushr560.github.io/Ayushr560/projects/my-learning/)
 - **[My Space](projects/my-space)**: tasks, goals, ideas and records in one quiet app. [Demo](https://ayushr560.github.io/Ayushr560/projects/my-space/)
 
+## Case competitions
+
+- National finalist, MMT Young Turks Business Challenge 2025 (more than 1,300 teams)
+- National finalist, Samagra 2024 (more than 700 teams)
+- Campus winner, ReNew ReLead 8.0 and Acuvon, 2025
+- First runner-up, M&A Case Challenge, IIM Kozhikode, 2024
+
 The demos use made-up people and data. I build with Claude, an AI model: I set the problem and the requirements, use each version and decide what changes. Claude writes most of the code.
