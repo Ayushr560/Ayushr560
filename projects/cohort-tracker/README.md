@@ -14,7 +14,7 @@ A fair way to choose who attends company talks on campus. I built it alone, in E
 
 **What the log shows.** 18 students, 20 events from July to September 2025, and 66 of 70 seats filled.
 
-**What changed.** The scores were open to the whole cohort, so excuses stopped working. People began to plan ahead and volunteer for earlier talks.
+**What changed.** The fines stopped. The scores were open to the whole cohort, so excuses stopped working. People began to plan ahead and volunteer for earlier talks.
 
 ## How the Excel version works
 
