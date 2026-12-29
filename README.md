@@ -12,6 +12,7 @@ Finance and strategy, with working products to show for it. MBA in Finance, IIM 
 | AI and data products | **[Job-matching agent](projects/job-matching-agent)** | One real run, from 184,963 openings to 1. [Demo](https://ayushr560.github.io/Ayushr560/projects/job-matching-agent/app/) |
 | Strategy and M&A | **[Case studies](projects/case-studies)** | Merger math on HDFC, a travel product and a solar business. [Live page](https://ayushr560.github.io/Ayushr560/projects/case-studies/) |
 | A problem solved for real users | **[Cohort tracker](projects/cohort-tracker)** | Who is free, and whose turn it is. [Try it](https://ayushr560.github.io/Ayushr560/projects/cohort-tracker/) |
+| Payments and finance operations | **[Payment reconciliation](projects/payment-reconciliation)** | [Product brief](projects/payment-reconciliation/PRD.md), [SQL rules](projects/payment-reconciliation/checks.sql), [live page](https://ayushr560.github.io/Ayushr560/projects/payment-reconciliation/) |
 | Fintech and machine learning | **[Card fraud detection](projects/fraud-detection)** | What it costs to catch one more fraud. [Try it](https://ayushr560.github.io/Ayushr560/projects/fraud-detection/) |
 | Data and SQL | **[Grocery sales in SQL](projects/sales-analytics)** | Six queries and a [dashboard](https://ayushr560.github.io/Ayushr560/projects/sales-analytics/) |
 | FP&A | **[Budget variance engine](projects/variance-engine)** | Why profit missed the budget. [Try it](https://ayushr560.github.io/Ayushr560/projects/variance-engine/) |

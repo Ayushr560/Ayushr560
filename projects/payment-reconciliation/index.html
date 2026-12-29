@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did the money go? Payment reconciliation</title>
+<meta name="description" content="Matches an online shop’s orders with its payment gateway and bank, explains every rupee of the gap, and knows when to ask a person.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="https://ayushr560.github.io/Ayushr560/">Ayush Raj</a><a href="https://github.com/Ayushr560/Ayushr560/tree/main/projects/payment-reconciliation">Code</a></nav>
+<header class="top"><div class="w"><h1>The books say ₹45.1 lakh. The bank says ₹39.6 lakh.</h1><p>Every online shop has this gap at month end, and someone has to explain it. This project matches orders, gateway payments and bank credits, and explains every rupee.</p><ul class="res"><li><b>₹0 unexplained</b>after ten steps from the ledger to the bank</li><li><b>98% of mistakes found</b>across 100 made-up months</li><li><b>9 wrong matches</b>in the same 100 months, and why they matter</li></ul></div></header>
+<main class="w">
+<section><h2>From the ledger to the bank</h2>
+<p>Most of the gap is normal: the gateway keeps its fee, and payments from the last two days of November arrive in December. The rest needs someone to act.</p>
+<ul class="bars" id="bridge" style="max-width:820px"></ul>
+<p class="note">₹ thousand, for one month and 2,989 orders. The shop, its customers and all payments are made up, with 82 mistakes put in on purpose.</p></section>
+<section><h2>The work list</h2>
+<p>Each problem comes with the next step, and the largest amounts are first.</p>
+<div class="form"><label>Problem<select id="kind"></select></label></div>
+<p id="ans" aria-live="polite"></p>
+<div class="sc"><table><thead><tr><th>Item</th><th>Amount</th><th style="text-align:left">Linked to</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section><h2>When the tool should not decide</h2>
+<p>Some orders lose their payment reference. If exactly one payment has the same amount on the same day, the tool matches them. If two or more could fit, it stops and asks, because a wrong match is worse than a question.</p>
+<p>I ran the whole test on 100 other made-up months to see where it breaks:</p>
+<ul class="bars" id="stress" style="max-width:760px"></ul>
+<p>All 18 missed mistakes come from 9 wrong matches. In each one, an unpaid order had the same amount and day as a payment nobody had recorded. The tool paired them, and one wrong match hid two mistakes. So I added a list of every match made without a reference, for a person to look through before the month is closed.</p></section>
+<section><h2>What I decided</h2>
+<ol><li><b>Match in steps, safest first.</b> Reference, then amount and day, then a person.</li><li><b>Separate late from missing.</b> A payout due in December is not a mistake in November.</li><li><b>Make the total prove itself.</b> If the steps don’t add up to the bank balance, something has been missed.</li><li><b>Rules before AI.</b> Matching money needs an answer you can check, so the core is plain SQL.</li></ol>
+<div class="act"><a href="https://github.com/Ayushr560/Ayushr560/blob/main/projects/payment-reconciliation/PRD.md">Read the product brief</a><a href="https://github.com/Ayushr560/Ayushr560/blob/main/projects/payment-reconciliation/checks.sql">Read the SQL</a></div>
+<p class="note">Built with Claude in December 2026. I made both the mistakes and the rules that look for them, so real data would be harder than this.</p></section>
+</main>
+<footer><div class="w"><a href="https://ayushr560.github.io/Ayushr560/">Back to the portfolio</a></div></footer>
+<script src="data.js"></script><script src="stress.js"></script>
+<script>
+const $ = id => document.getElementById(id), n = (x, d = 0) => x.toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: d }).replace('-', '−');
+const NAMES = { payout_missing: 'Payout missing', payout_short: 'Payout short', not_received: 'Order with no payment', charged_twice: 'Customer charged twice', not_in_ledger: 'Payment with no order', refund_not_recorded: 'Refund not recorded', amount_differs: 'Amount differs', fee_too_high: 'Fee too high', person_decides: 'A person decides' };
+
+let run = R.bridge.ledger;
+const rows = [['Ledger', 0, run, 'ghost']];
+for (const [t, v] of R.bridge.steps) { rows.push([t, Math.min(run, run + v), Math.abs(v), v < 0 ? 'red' : '', v]); run += v; }
+rows.push(['Bank', 0, R.bridge.bank, 'ghost']);
+const max = Math.max(...rows.map(r => r[1] + r[2]));
+$('bridge').innerHTML = rows.map(([t, a, w, c, v]) => `<li><span>${t}</span><b>${v > 0 ? '+' : ''}${n((v ?? w) / 1e5, 1)}</b><div><i class="${c}" style="left:${100 * a / max}%;width:${Math.max(100 * w / max, .3)}%"></i></div></li>`).join('');
+
+for (const k in NAMES) { const c = R.breaks.filter(b => b.problem === k).length; if (c) $('kind').add(new Option(`${NAMES[k]} (${c})`, k)); }
+$('kind').add(new Option(`Matched without a reference (${R.to_review.length})`, 'review'));
+function draw() {
+  const k = $('kind').value, list = k === 'review' ? R.to_review : R.breaks.filter(b => b.problem === k);
+  $('ans').textContent = k === 'review' ? 'The tool matched these by amount and day. Look through them before closing the month.' : R.what_to_do[k];
+  $('rows').innerHTML = list.map(b => `<tr><td>${b.id}</td><td>${b.amount < 0 ? '−' : ''}₹${n(Math.abs(b.amount) / 100, b.amount % 100 ? 2 : 0)}</td><td style="text-align:left">${b.related || 'No reference'}</td></tr>`).join('');
+}
+$('kind').onchange = draw; draw();
+
+const T = STRESS.mistakes;
+$('stress').innerHTML = [['Found by the tool', STRESS.found], ['Sent to a person', STRESS.sent_to_person], ['Missed', STRESS.missed]].map(([t, v]) => `<li><span>${t}</span><b>${n(v)} of ${n(T)}</b><div><i style="left:0;width:${100 * v / T}%"></i></div></li>`).join('');
+</script>
+</body>
+</html>
