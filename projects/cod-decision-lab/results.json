@@ -1,0 +1,268 @@
+{
+ "orders": 60000,
+ "cod_orders": 46123,
+ "test_orders": 23062,
+ "assumptions": {
+  "margin": 75,
+  "fail_cost": 145,
+  "confirm_cost": 3,
+  "confirm_cut": 0.2,
+  "confirm_lost": 0.01,
+  "nudge_discount": 30,
+  "nudge_switch": 0.15,
+  "nudge_effect": 0.5,
+  "advance_cut": 0.6,
+  "advance_lost": 0.15,
+  "future_loss": 150
+ },
+ "models": {
+  "with_town": {
+   "auc": 0.682,
+   "calibration": [
+    [
+     0.065,
+     0.058
+    ],
+    [
+     0.121,
+     0.123
+    ],
+    [
+     0.152,
+     0.144
+    ],
+    [
+     0.175,
+     0.184
+    ],
+    [
+     0.195,
+     0.197
+    ],
+    [
+     0.21,
+     0.204
+    ],
+    [
+     0.235,
+     0.242
+    ],
+    [
+     0.267,
+     0.245
+    ],
+    [
+     0.308,
+     0.316
+    ],
+    [
+     0.517,
+     0.517
+    ]
+   ]
+  },
+  "without_town": {
+   "auc": 0.68,
+   "calibration": [
+    [
+     0.066,
+     0.059
+    ],
+    [
+     0.123,
+     0.132
+    ],
+    [
+     0.159,
+     0.157
+    ],
+    [
+     0.177,
+     0.173
+    ],
+    [
+     0.189,
+     0.172
+    ],
+    [
+     0.21,
+     0.216
+    ],
+    [
+     0.241,
+     0.244
+    ],
+    [
+     0.259,
+     0.239
+    ],
+    [
+     0.305,
+     0.326
+    ],
+    [
+     0.514,
+     0.511
+    ]
+   ]
+  }
+ },
+ "policies": {
+  "all_allow": {
+   "rupees_per_1000": 25685,
+   "delivered_per_1000": 775.8,
+   "lost_per_1000": 0.0,
+   "used": {
+    "allow": 1.0,
+    "confirm": 0.0,
+    "nudge": 0.0,
+    "advance": 0.0
+   },
+   "advance_small_town": 0.0,
+   "advance_large_town": 0.0
+  },
+  "all_confirm": {
+   "rupees_per_1000": 30693,
+   "delivered_per_1000": 812.5,
+   "lost_per_1000": 10.0,
+   "used": {
+    "allow": 0.0,
+    "confirm": 1.0,
+    "nudge": 0.0,
+    "advance": 0.0
+   },
+   "advance_small_town": 0.0,
+   "advance_large_town": 0.0
+  },
+  "all_nudge": {
+   "rupees_per_1000": 25004,
+   "delivered_per_1000": 790.6,
+   "lost_per_1000": 0.0,
+   "used": {
+    "allow": 0.0,
+    "confirm": 0.0,
+    "nudge": 1.0,
+    "advance": 0.0
+   },
+   "advance_small_town": 0.0,
+   "advance_large_town": 0.0
+  },
+  "all_advance": {
+   "rupees_per_1000": 24483,
+   "delivered_per_1000": 773.8,
+   "lost_per_1000": 150.0,
+   "used": {
+    "allow": 0.0,
+    "confirm": 0.0,
+    "nudge": 0.0,
+    "advance": 1.0
+   },
+   "advance_small_town": 1.0,
+   "advance_large_town": 1.0
+  },
+  "score_with_town": {
+   "rupees_per_1000": 33694,
+   "delivered_per_1000": 822.4,
+   "lost_per_1000": 33.7,
+   "used": {
+    "allow": 0.1345,
+    "confirm": 0.6868,
+    "nudge": 0.0,
+    "advance": 0.1787
+   },
+   "advance_small_town": 0.2016,
+   "advance_large_town": 0.1296
+  },
+  "score_without_town": {
+   "rupees_per_1000": 33638,
+   "delivered_per_1000": 822.4,
+   "lost_per_1000": 30.9,
+   "used": {
+    "allow": 0.1322,
+    "confirm": 0.7091,
+    "nudge": 0.0,
+    "advance": 0.1587
+   },
+   "advance_small_town": 0.1577,
+   "advance_large_town": 0.1609
+  },
+  "perfect": {
+   "rupees_per_1000": 35285,
+   "delivered_per_1000": 826.9,
+   "lost_per_1000": 44.2,
+   "used": {
+    "allow": 0.2683,
+    "confirm": 0.468,
+    "nudge": 0.0,
+    "advance": 0.2637
+   },
+   "advance_small_town": 0.2933,
+   "advance_large_town": 0.2
+  }
+ },
+ "switch_points": [
+  [
+   0.0,
+   "allow"
+  ],
+  [
+   0.115,
+   "confirm"
+  ],
+  [
+   0.287,
+   "advance"
+  ]
+ ],
+ "checkout_loss_test": [
+  {
+   "lost": 0.03,
+   "by_score": 49174,
+   "advance_share": 0.9753,
+   "all_advance": 49116,
+   "all_confirm": 30693
+  },
+  {
+   "lost": 0.06,
+   "by_score": 43533,
+   "advance_share": 0.8999,
+   "all_advance": 42958,
+   "all_confirm": 30693
+  },
+  {
+   "lost": 0.09,
+   "by_score": 38481,
+   "advance_share": 0.754,
+   "all_advance": 36799,
+   "all_confirm": 30693
+  },
+  {
+   "lost": 0.12,
+   "by_score": 35217,
+   "advance_share": 0.4121,
+   "all_advance": 30641,
+   "all_confirm": 30693
+  },
+  {
+   "lost": 0.15,
+   "by_score": 33638,
+   "advance_share": 0.1587,
+   "all_advance": 24483,
+   "all_confirm": 30693
+  },
+  {
+   "lost": 0.2,
+   "by_score": 32446,
+   "advance_share": 0.0792,
+   "all_advance": 14219,
+   "all_confirm": 30693
+  },
+  {
+   "lost": 0.25,
+   "by_score": 31897,
+   "advance_share": 0.0496,
+   "all_advance": 3956,
+   "all_confirm": 30693
+  }
+ ]
+}

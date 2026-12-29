@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayush Raj, portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for Ayush Raj, a finance and strategy professional. It shows four working products with live demos, a funnel chart of one job-search run, finance work and how the products are built. White page, red opening band, phone screenshots. Also called a product portfolio or personal site.">
-<meta name="description" content="Four working products by Ayush Raj: a job-matching agent, a family health record, a daily learning app and a personal organiser. Each has a live demo.">
-<meta property="og:title" content="Ayush Raj, portfolio"><meta property="og:description" content="Finance and strategy, with four working products you can open and try."><meta property="og:image" content="https://ayush-raj-iimk.netlify.app/img/jobs.webp">
+<meta name="claude:search" content="A personal portfolio website for Ayush Raj, a finance and strategy professional. It shows five working products with live demos, a funnel chart of one job-search run, finance work and how the products are built. White page, red opening band, phone screenshots. Also called a product portfolio or personal site.">
+<meta name="description" content="Five working products by Ayush Raj: a cash-on-delivery decision lab, a job-matching agent, a family health record, a daily learning app and a personal organiser. Each has a live demo.">
+<meta property="og:title" content="Ayush Raj, portfolio"><meta property="og:description" content="Finance and strategy, with five working products you can open and try."><meta property="og:image" content="https://ayush-raj-iimk.netlify.app/img/jobs.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
 <style>
@@ -30,12 +30,25 @@ section.p{border-top:6px solid var(--ink);padding-block:clamp(34px,5vw,64px);dis
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px}
 @media(max-width:820px){.hero .w,section.p,.g{grid-template-columns:minmax(0,1fr)}.hero .t{padding-bottom:0}.pair{height:360px;gap:14px}.pair .ph:first-child{margin-top:20px}.pair .ph:last-child{margin-top:0}.p .ph{max-width:250px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.r{list-style:none;padding:0;margin:22px 0 0}.r li{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:4px 32px;padding-block:14px;border-bottom:1px solid var(--line)}.r a{font-weight:700}@media(max-width:820px){.r li{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<nav class="w" aria-label="Main"><b>Ayush Raj</b><a href="#jobs">Products</a><a href="#finance">Finance work</a><a href="#how">How I build</a><a href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a><a data-gh="" hidden>GitHub</a></nav>
-<header class="hero"><div class="w"><div class="t"><h1>Finance and strategy, with products you can open and try</h1><p>I have an MBA in Finance from IIM Kozhikode and work in FP&amp;A. I also build tools for problems I meet myself. Four of them are here, each with a live demo.</p><div class="btns"><a class="btn" href="#jobs">See the products</a><a class="btn o" href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a></div></div><div class="pair" aria-hidden="true"><div class="ph"><img src="img/jobs.webp" alt="" width="780" height="1688"></div><div class="ph"><img src="img/health.webp" alt="" width="780" height="1688"></div></div></div></header>
+<nav class="w" aria-label="Main"><b>Ayush Raj</b><a href="#start">Start here</a><a href="#cod">Products</a><a href="#finance">Finance work</a><a href="#how">How I build</a><a href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a><a data-gh="" hidden>GitHub</a></nav>
+<header class="hero"><div class="w"><div class="t"><h1>Finance and strategy, with products you can open and try</h1><p>I have an MBA in Finance from IIM Kozhikode and work in FP&amp;A. I also build tools for problems I meet myself. Five projects are here, and each one opens in your browser.</p><div class="btns"><a class="btn" href="#start">Start here</a><a class="btn o" href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a></div></div><div class="pair" aria-hidden="true"><div class="ph"><img src="img/jobs.webp" alt="" width="780" height="1688"></div><div class="ph"><img src="img/health.webp" alt="" width="780" height="1688"></div></div></div></header>
 <main class="w">
+<section class="s" id="start"><h2>Where to start</h2><ul class="r">
+<li><b>E-commerce and payments products</b><a href="#cod">Cash-on-delivery decision lab</a><span>A product brief, a test plan and a model of the money</span></li>
+<li><b>AI and data products</b><a href="#jobs">Job-matching agent</a><span>Where the AI is used, where it is not, and one real run</span></li>
+<li><b>Consumer products</b><a href="#health">Family Vitals</a><span>What I left out, and why</span></li>
+<li><b>M&amp;A, strategy and finance</b><a href="#finance">Finance and data work</a><span>Valuation, analysis and case competitions</span></li></ul></section>
+
+<section class="p" id="cod"><div><h2>Cash-on-delivery decision lab</h2><p class="one">Decides which cash orders a shop should send, confirm, or ask an advance for.</p>
+<dl><div><dt>The problem</dt><dd>In the year to March 2025, 22.3% of the cash orders Meesho shipped never reached the buyer, against 2.7% of prepaid orders, by its own <a href="https://nsearchives.nseindia.com/corporate/ADV_INE0VDM01015_09DEC2025.pdf">prospectus</a>. Ending cash on delivery would lose the buyers who won’t pay first.</dd></div>
+<div><dt>How it works</dt><dd>A risk score is trained and tested on simulated orders, which are set to match those public rates. It compares four ways to handle each order and shows which one earns most. You can change every assumption.</dd></div>
+<div><dt>What it found</dt><dd>In the simulation, confirming every order gives 63% of the gain with no model at all, so it should ship first. Leaving the buyer’s town out of the score treats small towns equally and costs almost nothing.</dd></div></dl>
+<div class="btns"><a class="btn" href="projects/cod-decision-lab/">Open the lab</a><a class="btn o" href="https://github.com/Ayushr560/Ayushr560/blob/main/projects/cod-decision-lab/PRD.md">Read the product brief</a><a class="btn o" data-gh="cod-decision-lab" hidden>View the code</a></div></div><div class="ph"><img src="img/cod.webp" loading="lazy" alt="The lab on a phone, with the rule for each risk level and the rupees each choice earns" width="780" height="1688"></div></section>
+
 <section class="p" id="jobs"><div><h2>Job-matching agent</h2><p class="one">Reads company career pages every morning and keeps only the few openings worth a person’s time.</p>
 <ul class="f" id="fun"></ul><p class="cap">One real run, 29 December 2026, across 1,554 company career pages. 59 pages did not answer that day. Bars use a log scale.</p>
 <dl><div><dt>The problem</dt><dd>Job sites reward volume. A person with limited time needs a short list they can trust, with the reasons shown.</dd></div>
@@ -67,7 +80,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:16px}footer
 <div><h3>Sales analytics in SQL and Tableau, 2023</h3><p>Tracked more than five sales measures from over 0.15 million records in interactive dashboards.</p></div>
 <div><h3>Case competitions</h3><p>First runner-up in the M&amp;A Case Challenge at IIM Kozhikode. National finalist in the MMT Young Turks Business Challenge, among more than 1,300 teams.</p></div></div></section>
 
-<section class="s" id="how"><h2>How I build</h2><p>I build with Claude, an AI model. I bring the problem, set the requirements, use each version, and decide what to change and what to leave out. Claude writes most of the code. I say so plainly because working well with AI is part of the skill.</p><p>The demos run the same app code as my private versions, with made-up people and data. AI features are switched off in them, and nothing you type is sent or kept.</p></section>
+<section class="s" id="how"><h2>How I build</h2><p>I build with Claude, an AI model. I bring the problem, set the requirements, use each version, and decide what to change and what to leave out. Claude writes most of the code. I say so plainly because working well with AI is part of the skill.</p><p>The four app demos run the same code as my private versions, with made-up people and data. AI features are switched off in them, and nothing you type is sent or kept.</p></section>
 </main>
 <footer><div class="w"><b>Ayush Raj</b><a href="https://www.linkedin.com/in/ayush-raj-iimk">linkedin.com/in/ayush-raj-iimk</a><a data-gh="" hidden>GitHub</a></div></footer>
 <script>
