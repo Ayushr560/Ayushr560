@@ -1,6 +1,6 @@
 # Cohort tracker
 
-A fair way to choose who attends company talks on campus. I built it in Excel for my cohort at IIM Kozhikode in 2025. **[Try the web version](https://ayushr560.github.io/Ayushr560/projects/cohort-tracker/)**, which uses made-up students.
+A fair way to choose who attends company talks on campus. I built it alone, in Excel, for my cohort at IIM Kozhikode in 2025. **[Try the web version](https://ayushr560.github.io/Ayushr560/projects/cohort-tracker/)**, which uses made-up students.
 
 **The problem.** Each cohort had to send people to every company talk. Many said they had class, nobody could check, and the cohort kept getting fined.
 
@@ -13,6 +13,8 @@ A fair way to choose who attends company talks on campus. I built it in Excel fo
 | Attended on campus and missed a class | 8 |
 
 **What the log shows.** 18 students, 20 events from July to September 2025, and 66 of 70 seats filled.
+
+**What changed.** The scores were open to the whole cohort, so excuses stopped working. People began to plan ahead and volunteer for earlier talks.
 
 ## How the Excel version works
 
