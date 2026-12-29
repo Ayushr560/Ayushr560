@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayush Raj, portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for Ayush Raj, a finance and strategy professional. It shows five working products with live demos, a funnel chart of one job-search run, finance work and how the products are built. White page, red opening band, phone screenshots. Also called a product portfolio or personal site.">
-<meta name="description" content="Five working products by Ayush Raj: a cash-on-delivery decision lab, a job-matching agent, a family health record, a daily learning app and a personal organiser. Each has a live demo.">
-<meta property="og:title" content="Ayush Raj, portfolio"><meta property="og:description" content="Finance and strategy, with five working products you can open and try."><meta property="og:image" content="https://ayushr560.github.io/Ayushr560/img/jobs.webp">
+<meta name="claude:search" content="A personal portfolio website for Ayush Raj, a finance and strategy professional. It shows six working products with live demos, a funnel chart of one job-search run, finance work and how the products are built. White page, red opening band, phone screenshots. Also called a product portfolio or personal site.">
+<meta name="description" content="Six working products by Ayush Raj: a cash-on-delivery decision lab, a cohort tracker, a job-matching agent, a family health record, a daily learning app and a personal organiser. Each has a live demo.">
+<meta property="og:title" content="Ayush Raj, portfolio"><meta property="og:description" content="Finance and strategy, with six working products you can open and try."><meta property="og:image" content="https://ayushr560.github.io/Ayushr560/img/jobs.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
 <style>
@@ -35,11 +35,12 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:16px}footer
 </head>
 <body>
 <nav class="w" aria-label="Main"><b>Ayush Raj</b><a href="#start">Start here</a><a href="#cod">Products</a><a href="#finance">Finance work</a><a href="#how">How I build</a><a href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a><a data-gh="" hidden>GitHub</a></nav>
-<header class="hero"><div class="w"><div class="t"><h1>Finance and strategy, with products you can open and try</h1><p>I have an MBA in Finance from IIM Kozhikode and work in FP&amp;A. I also build tools for problems I meet myself. Five projects are here, and each one opens in your browser.</p><div class="btns"><a class="btn" href="#start">Start here</a><a class="btn o" href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a></div></div><div class="pair" aria-hidden="true"><div class="ph"><img src="img/jobs.webp" alt="" width="780" height="1688"></div><div class="ph"><img src="img/health.webp" alt="" width="780" height="1688"></div></div></div></header>
+<header class="hero"><div class="w"><div class="t"><h1>Finance and strategy, with products you can open and try</h1><p>I have an MBA in Finance from IIM Kozhikode and work in FP&amp;A. I also build tools for problems I meet myself. Six projects are here, and each one opens in your browser.</p><div class="btns"><a class="btn" href="#start">Start here</a><a class="btn o" href="https://www.linkedin.com/in/ayush-raj-iimk">LinkedIn</a></div></div><div class="pair" aria-hidden="true"><div class="ph"><img src="img/jobs.webp" alt="" width="780" height="1688"></div><div class="ph"><img src="img/health.webp" alt="" width="780" height="1688"></div></div></div></header>
 <main class="w">
 <section class="s" id="start"><h2>Where to start</h2><ul class="r">
 <li><b>E-commerce and payments products</b><a href="#cod">Cash-on-delivery decision lab</a><span>A product brief, a test plan and a model of the money</span></li>
 <li><b>AI and data products</b><a href="#jobs">Job-matching agent</a><span>Where the AI is used, where it is not, and one real run</span></li>
+<li><b>Solving a problem for real users</b><a href="#cohort">Cohort tracker</a><span>Who is free for a company talk, and whose turn it is</span></li>
 <li><b>Consumer products</b><a href="#health">Family Vitals</a><span>What I left out, and why</span></li>
 <li><b>M&amp;A, strategy and finance</b><a href="projects/case-studies/">Case studies</a><span>The HDFC merger, a travel product and a solar business, with numbers you can change</span></li></ul></section>
 
@@ -48,6 +49,12 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:16px}footer
 <div><dt>How it works</dt><dd>A risk score is trained and tested on simulated orders, which are set to match those public rates. It compares four ways to handle each order and shows which one earns most. You can change every assumption.</dd></div>
 <div><dt>What it found</dt><dd>In the simulation, confirming every order gives 63% of the gain with no model at all, so it should ship first. Leaving the buyer’s town out of the score treats small towns equally and costs almost nothing.</dd></div></dl>
 <div class="btns"><a class="btn" href="projects/cod-decision-lab/">Open the lab</a><a class="btn o" href="https://github.com/Ayushr560/Ayushr560/blob/main/projects/cod-decision-lab/PRD.md">Read the product brief</a><a class="btn o" data-gh="cod-decision-lab" hidden>View the code</a></div></div><div class="ph"><img src="img/cod.webp" loading="lazy" alt="The lab on a phone, with the rule for each risk level and the rupees each choice earns" width="780" height="1688"></div></section>
+
+<section class="p" id="cohort"><div><h2>Cohort tracker</h2><p class="one">Finds who is free and whose turn it is, so company talks on campus always have a fair list of names.</p>
+<dl><div><dt>The problem</dt><dd>My cohort at IIM Kozhikode had to send people to every company talk. Many said they had class, nobody could check, and all of us kept getting fined.</dd></div>
+<div><dt>How it works</dt><dd>I built it in Excel. Enter the date and time, and it checks every student’s timetable. Each visit earns points, with more for coming to campus or missing a class. The free person with the fewest points goes first.</dd></div>
+<div><dt>How it was used</dt><dd>Its log covers 18 students and 20 events between July and September 2025, with 66 of 70 seats filled.</dd></div></dl>
+<div class="btns"><a class="btn" href="projects/cohort-tracker/">Try the web version</a><a class="btn o" data-gh="cohort-tracker" hidden>View the code</a></div></div><div class="ph"><img src="img/cohort.webp" loading="lazy" alt="The tracker on a phone, naming the students who should attend a talk" width="780" height="1688"></div></section>
 
 <section class="p" id="jobs"><div><h2>Job-matching agent</h2><p class="one">Reads company career pages every morning and keeps only the few openings worth a person’s time.</p>
 <ul class="f" id="fun"></ul><p class="cap">One real run, 29 December 2026, across 1,554 company career pages. 59 pages did not answer that day. Bars use a log scale.</p>
@@ -75,7 +82,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:16px}footer
 <div class="btns"><a class="btn" href="projects/my-space/">Open the demo</a><a class="btn o" data-gh="my-space" hidden>View the code</a></div></div><div class="ph"><img src="img/space.webp" loading="lazy" alt="The home screen, with tasks for today and one goal" width="780" height="1688"></div></section>
 
 <section class="s" id="finance"><h2>Finance and data work</h2><div class="g">
-<div><h3>Valuation of FSN E-Commerce Ventures (Nykaa), 2025</h3><p>Valued the listed company with DCF, relative valuation and real options.</p></div>
+<div><h3>Valuation of FSN E-Commerce Ventures (Nykaa), 2025</h3><p>Valued the listed company with DCF, relative valuation and real options, as part of a group of four. <a href="projects/nykaa-valuation/">See the valuation, and a later test of it</a>.</p></div>
 <div><h3>Finding fraudulent transactions, 2023</h3><p>Reached 93% recall with machine learning on 0.28 million transactions.</p></div>
 <div><h3>Sales analytics in SQL and Tableau, 2023</h3><p>Tracked more than five sales measures from over 0.15 million records in interactive dashboards.</p></div></div></section>
 

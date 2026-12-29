@@ -11,6 +11,8 @@ Finance and strategy, with working products to show for it. MBA in Finance, IIM 
 | E-commerce and payments products | **[Cash-on-delivery decision lab](projects/cod-decision-lab)** | [Product brief](projects/cod-decision-lab/PRD.md), [test plan](projects/cod-decision-lab/EXPERIMENT.md), [live lab](https://ayushr560.github.io/Ayushr560/projects/cod-decision-lab/) |
 | AI and data products | **[Job-matching agent](projects/job-matching-agent)** | One real run, from 184,963 openings to 1. [Demo](https://ayushr560.github.io/Ayushr560/projects/job-matching-agent/app/) |
 | Strategy and M&A | **[Case studies](projects/case-studies)** | Merger math on HDFC, a travel product and a solar business. [Live page](https://ayushr560.github.io/Ayushr560/projects/case-studies/) |
+| A problem solved for real users | **[Cohort tracker](projects/cohort-tracker)** | Who is free, and whose turn it is. [Try it](https://ayushr560.github.io/Ayushr560/projects/cohort-tracker/) |
+| Valuation | **[Nykaa, and testing the answer](projects/nykaa-valuation)** | One assumption that carries 99% of the value. [Live page](https://ayushr560.github.io/Ayushr560/projects/nykaa-valuation/) |
 | Consumer products | **[Family Vitals](projects/family-vitals)** | What was left out, and why. [Demo](https://ayushr560.github.io/Ayushr560/projects/family-vitals/) |
 
 ## Also here

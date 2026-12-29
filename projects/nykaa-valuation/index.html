@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valuing Nykaa, and testing the answer</title>
+<meta name="description" content="A student valuation of Nykaa from September 2025, with a later check of the assumption that carries most of the value.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--bg:#fff;--grey:#5c5c5c;--line:#d9d9d9;--grid:#e7e7e7;--axis:#8c8c8c;--red:#d9002a;--allow:#257de0;--confirm:#f47230;--nudge:#00b894;--advance:#f2a600;--bar:#257de0}
+@media(prefers-color-scheme:dark){:root{--ink:#f4f4f4;--bg:#191919;--grey:#a8a8a8;--line:#3a3a3a;--grid:#303030;--axis:#8a8a8a;--red:#ff4d63;--allow:#338ced;--confirm:#e76624;--nudge:#00a888;--advance:#d28e05;--bar:#338ced}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}h1{font-size:clamp(34px,5vw,56px);max-width:17ch}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:18px;margin:0}
+p{margin:14px 0 0;max-width:68ch}a{color:inherit;text-underline-offset:3px}a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible,#lines:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:18px;font-size:16px}nav a:first-child{margin-right:auto;font-weight:700}nav a{padding-block:6px}
+header{padding-block:clamp(20px,4vw,48px)}header p{font-size:20px}
+section{border-top:6px solid var(--ink);padding-block:clamp(30px,4vw,52px)}
+table{border-collapse:collapse;font-size:16px;margin-top:18px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:bottom}th:first-child,td:first-child{text-align:left}th{font-weight:600}td.top{font-weight:800}.sc{overflow-x:auto}
+.lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px 56px;margin-top:26px;align-items:start}
+.in{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:16px;margin-bottom:12px}.in input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--red)}output{font-weight:700;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:3px;background:none;color:inherit;cursor:pointer}
+#rule{font-size:22px;font-weight:700;line-height:1.35;margin-top:0}
+.bars{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}.bars li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:16px}.bars div{grid-column:1/-1;position:relative;height:14px}.bars i{position:absolute;inset-block:0;background:var(--bar);border-radius:0 4px 4px 0}.bars i.neg{border-radius:4px 0 0 4px}.bars b{font-variant-numeric:tabular-nums}.bars .pick span{font-weight:700}
+.note{font-size:15px;color:var(--grey)}.fig{margin-top:36px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:10px}.k{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px;background:var(--c)}
+.c-allow{--c:var(--allow)}.c-confirm{--c:var(--confirm)}.c-nudge{--c:var(--nudge)}.c-advance{--c:var(--advance)}
+.plot{position:relative;margin-top:8px}#lines{touch-action:pan-y}svg{display:block}svg text{fill:var(--grey);font:14px Archivo,Helvetica,Arial,sans-serif}.grid{stroke:var(--grid)}.zero{stroke:var(--axis)}.hair{stroke:var(--axis)}.ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}
+#tip{position:absolute;top:8px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:14px;pointer-events:none;white-space:nowrap}
+details{margin-top:12px}summary{cursor:pointer;min-height:32px;font-size:16px}
+.calc{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:20px}.calc label{display:grid;gap:4px;font-size:16px;align-content:end}.calc input{font:inherit;width:170px;height:46px;padding:0 12px;border:1px solid var(--axis);border-radius:3px;background:none;color:inherit}#size{font-size:26px;font-weight:800;margin-top:22px}
+ol,ul.t{padding-left:22px;max-width:68ch}ol li,ul.t li{margin-top:10px}footer{border-top:1px solid var(--line);padding-block:26px;font-size:16px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.lab .out{order:-1}}
+.bars i.mk{background:var(--axis)}.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px;margin-top:22px;max-width:760px}.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;margin-top:18px;font-variant-numeric:tabular-nums}@media(max-width:700px){.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="https://ayushr560.github.io/Ayushr560/">Ayush Raj</a></nav>
+<main class="w">
+<header><h1>Valuing Nykaa, and testing the answer</h1>
+<p>In September 2025, a group of four MBA students at IIM Kozhikode valued Nykaa at ₹205 a share, against a price of ₹242. Checking it later showed that 99% of that value rests on one number.</p></header>
+
+<section><h2>What the report found</h2>
+<p>Three of the four methods put the company below its market price. The outlier uses large consumer goods companies, which are steadier and more profitable.</p>
+<ul class="bars" id="vals" style="max-width:760px"></ul>
+<p class="note">Rupees a share, for FSN E-Commerce Ventures. Price as used in the report, September 2025. This was coursework, not investment advice.</p></section>
+
+<section><h2>The number that carries it</h2>
+<p>The forecast covers only two years, so 99% of the value comes from what the company is worth after March 2027. The report took that from a market multiple: 5.48 times sales. That is Nykaa’s own market multiple, so the method partly gives the market’s opinion back.</p>
+<p>The usual alternative is to let the last cash flow grow at a steady rate. The report states 7% growth but does not use it in this step. Try it:</p>
+<div class="ctl"><div class="in"><label for="g">Growth for ever</label><output id="go"></output><input type="range" id="g" min="3" max="9.5" step="0.1" value="7"></div><div class="in"><label for="k">Return shareholders need</label><output id="ko"></output><input type="range" id="k" min="10" max="15" step="0.1" value="10.6"></div></div>
+<p class="big" id="v" aria-live="polite"></p><p id="vt"></p>
+<p>To support ₹205, cash flows would have to grow 9.2% a year for ever. To support the market price, 9.4%. No economy keeps up that pace for ever, so no company can either.</p>
+<p>That does not make ₹80 the right answer. Sales were forecast to grow 27% a year, and dropping to 7% straight away is too harsh. The fair conclusion is that a two-year forecast is too short to value this company. A ten-year forecast, with growth slowing each year, is the next step.</p></section>
+
+<section><h2>Should Nykaa sell gold jewellery?</h2>
+<p>The report also tested a new business: five gold jewellery stores in Bangalore, then 35 across seven cities.</p>
+<div class="sc"><table><tr><th>Case</th><th>In the report</th><th>After the check</th></tr>
+<tr><td>Five-store trial, net present value</td><td>−₹34 million</td><td>−₹2,103 million</td></tr>
+<tr><td>35 stores, net present value</td><td>−₹3,316 million</td><td>Still using cash in year 5</td></tr></table></div>
+<p>The gap comes from gold stock. The report’s end value leaves out the money needed for more stock each year, though sales keep growing. Once that is counted, the trial is no longer close to breaking even.</p>
+<p>So the advice changes from “try five stores” to “fix the stock first”. Gold on lease or on consignment would cut the largest cost, and it can be tested in one store.</p></section>
+
+<section><h2>What it taught</h2><ol>
+<li><b>Check where the value sits before trusting the total.</b> Two years of cash flows gave 1% of the answer.</li>
+<li><b>Don’t use a company’s own multiple to test its price.</b></li>
+<li><b>When sales grow for ever, stock has to grow too.</b></li></ol></section>
+
+<section><h2>Behind the numbers</h2>
+<p>The checks rebuild the report’s own figures first: ₹204.76 a share against its ₹204.77, and −₹36 million for the trial against its −₹34 million. The gaps come from rounded inputs. The full report is not published here, because it was group work and used licensed research.</p>
+<details><summary>Figures used</summary><div class="sc"><table><tr><th>Figure</th><th>Value</th></tr><tr><td>Cash flow to shareholders, year to March 2026</td><td>−₹1,794 million</td></tr><tr><td>Cash flow to shareholders, year to March 2027</td><td>₹9,181 million</td></tr><tr><td>Return shareholders need</td><td>10.61%</td></tr><tr><td>Shares</td><td>2,856 million</td></tr></table></div></details></section>
+</main>
+<footer><div class="w">Group coursework, IIM Kozhikode, September 2025. The later check and this page were made with Claude, an AI model.</div></footer>
+<script>
+const F=[-1794,9181],N=2855.99,$=i=>document.getElementById(i);
+const rows=[['Market price',241.55,1],['Listed consumer companies',292.22],['Discounted cash flow',204.77],['Private equity deals',195.16],['Company takeovers',188.20]];
+$('vals').innerHTML=rows.map(([n,v,m])=>`<li><span>${n}</span><b>₹${v.toFixed(0)}</b><div><i class="${m?'mk':''}" style="left:0;width:${v/292.22*100}%"></i></div></li>`).join('');
+function draw(){const g=+$('g').value/100,ks=+$('k').value,k=ks===10.6?.1061:ks/100;$('go').textContent=(g*100).toFixed(1)+'%';$('ko').textContent=ks.toFixed(1)+'%';
+const v=(F[0]/(1+k)+(F[1]+F[1]*(1+g)/(k-g))/(1+k)**2)/N;$('v').textContent='₹'+Math.round(v)+' a share';const d=Math.round((v/241.55-1)*100);$('vt').textContent=d?`That is ${Math.abs(d)}% ${d<0?'below':'above'} the September 2025 price.`:'That equals the September 2025 price.';}
+$('g').addEventListener('input',draw);$('k').addEventListener('input',draw);draw();
+</script>
+</body>
+</html>
