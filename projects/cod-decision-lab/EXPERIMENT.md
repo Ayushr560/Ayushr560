@@ -5,7 +5,7 @@
 - **Idea:** a message that asks the buyer to confirm will cut failed cash deliveries.
 - **Groups:** half of buyers get the message and half do not. Split by buyer, not by order, so each person sees one rule.
 - **Main measure:** rupees earned per 1,000 cash orders started.
-- **Size:** 26,757 buyers in each group finds a fall in failures from 22.3% to 21.3% (80% power, 5% level, two-sided, one order each). The [live lab](https://ayush-raj-iimk.netlify.app/projects/cod-decision-lab/) works out other sizes.
+- **Size:** 26,757 buyers in each group finds a fall in failures from 22.3% to 21.3% (80% power, 5% level, two-sided, one order each). The [live lab](https://ayushr560.github.io/Ayushr560/projects/cod-decision-lab/) works out other sizes.
 - **Length:** at least 14 days of entry, then wait until the last orders are delivered or returned. Reading the result early would miss slow failures.
 
 ## Test 2: how many buyers leave when asked for an advance?

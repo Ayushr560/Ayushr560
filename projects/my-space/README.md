@@ -1,6 +1,6 @@
 # My Space
 
-Tasks, goals, things to learn, ideas and records in one quiet app. [Open the demo](https://ayush-raj-iimk.netlify.app/projects/my-space/)
+Tasks, goals, things to learn, ideas and records in one quiet app. [Open the demo](https://ayushr560.github.io/Ayushr560/projects/my-space/)
 
 - Type "pay rent tomorrow" and it sets the date. Hindi day words such as "kal" work too.
 - Home brings back one goal each day, with its next small step.

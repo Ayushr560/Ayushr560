@@ -1,6 +1,6 @@
 # Family Vitals
 
-One place for a family's lab results, medicines and readings. [Open the demo](https://ayush-raj-iimk.netlify.app/projects/family-vitals/)
+One place for a family's lab results, medicines and readings. [Open the demo](https://ayushr560.github.io/Ayushr560/projects/family-vitals/)
 
 - Tests from different labs are matched to one common name, so they sit on one trend line.
 - Stock and dose schedules give the days left for each medicine.

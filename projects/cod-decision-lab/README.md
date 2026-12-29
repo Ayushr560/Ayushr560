@@ -1,6 +1,6 @@
 # Cash-on-delivery decision lab
 
-Which cash orders should a shop send, confirm, or ask an advance for? [Open the live lab](https://ayush-raj-iimk.netlify.app/projects/cod-decision-lab/) · [Product brief](PRD.md) · [Test plan](EXPERIMENT.md) · [Metric definitions in SQL](metrics.sql)
+Which cash orders should a shop send, confirm, or ask an advance for? [Open the live lab](https://ayushr560.github.io/Ayushr560/projects/cod-decision-lab/) · [Product brief](PRD.md) · [Test plan](EXPERIMENT.md) · [Metric definitions in SQL](metrics.sql)
 
 ## The problem
 
