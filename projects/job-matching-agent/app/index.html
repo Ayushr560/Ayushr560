@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<script src="sample-data.js"></script><script src="demo-shim.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Hunt</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="in"><div class="top">
+  <button class="lgo" id="menu" aria-label="Open the menu" aria-haspopup="dialog"><img src="logo.svg" alt="" width="34" height="34"></button>
+  <h1 id="h1">Job Hunt</h1><p id="sub">Opening…</p>
+  <button class="ib ur" data-step="undo" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg></button><button class="ib ur" data-step="redo" aria-label="Redo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4"/><path d="M20 9H10a5.500 5.500 0 0 0 0 11h5"/></svg></button>
+  <button class="who" id="who" hidden></button>
+</div></div></header>
+<nav id="side" aria-label="All sections"></nav>
+<main><div id="note" class="note" role="status" hidden></div><div id="view"></div></main>
+<div id="wm" aria-hidden="true"></div>
+<button class="fab" id="b-ask" aria-label="Ask AI"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a7.500 7 0 0 1-11 6.200L4.500 19l1.300-3.800A7 7 0 0 1 5 11.500a7.500 7 0 0 1 15 0zM9 10.500h7M9 13.500h4"/></svg><span class="st">Ask AI</span></button>
+<nav id="bar" aria-label="Main"></nav>
+<div id="toast" role="status" hidden></div>
+<dialog id="dr" aria-label="Menu"><div class="eb" id="dr-b"></div></dialog>
+<dialog id="ed" aria-label="Job"><div class="eh"><button class="ib" data-close="ed" aria-label="Go back"><svg class="i x0" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.500M11 6l-6 6 6 6"/></svg><svg class="i x1" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="ed-h"></h2><span id="ed-t"></span></div><div class="eb" id="ed-b"></div></dialog>
+<dialog id="vw" aria-label="CV"><div class="eh"><button class="ib" data-close="vw" aria-label="Go back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.500M11 6l-6 6 6 6"/></svg></button><h2 id="vw-h"></h2><button class="ib" data-zoom="-" aria-label="Smaller"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button class="ib" data-zoom="+" aria-label="Larger"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div><div id="vw-w"></div><div id="vw-b"><div id="vw-p" data-w="1400"></div></div><div id="vw-f"></div></dialog>
+<dialog id="ask" aria-label="Ask AI"><div class="eh"><h2>Ask AI</h2><button class="tx" id="ask-new" type="button">New chat</button><button class="ib" data-close="ask" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="eb" id="ask-b"></div><form id="ask-f"><button type="button" class="ib mic" data-mic="ask-i" aria-label="Speak" hidden></button><textarea id="ask-i" rows="1" placeholder="Ask, or say what to change" aria-label="Your message"></textarea><button class="ib go" id="ask-s" aria-label="Send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16.500v-9M8.500 11L12 7.500l3.500 3.500"/></svg></button></form></dialog>
+<dialog id="mg" aria-label="Edit"><div class="eh"><h2 id="mg-h"></h2><button class="tx" data-close="mg" type="button">Close</button></div><div class="eb" id="mg-b"></div></dialog>
+<input type="file" id="pick" accept=".pdf,.docx,.txt" hidden><input type="file" id="pick2" accept="image/*" hidden><input type="file" id="pick4" accept="image/*,.pdf,.docx,.txt" hidden><input type="file" id="pick3" accept="image/*,.pdf,.docx,.txt" hidden>
+<link rel="prefetch" href="cvkit.js"><link rel="prefetch" href="fonts.js">
+<script src="app.js"></script>
+</body>
+</html>
