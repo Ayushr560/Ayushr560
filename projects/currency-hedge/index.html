@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should an importer lock the dollar rate?</title>
+<meta name="description" content="Compare four ways to handle a dollar payment due in a few months: do nothing, cover part, a forward or an option.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="https://ayushr560.github.io/Ayushr560/">Ayush Raj</a><a href="https://github.com/Ayushr560/Ayushr560/tree/main/projects/currency-hedge">Code</a></nav>
+<header class="top"><div class="w"><h1>You owe dollars in six months. Lock the rate now?</h1><p>An importer agrees a price today and pays later. If the rupee falls in between, the profit can go with it. Compare four choices and see what each one costs if you are wrong.</p></div></header>
+<main class="w">
+<section><h2>Your payment</h2>
+<div class="form"><label>Amount in dollars<input class="num" id="amt" type="number" min="1000" step="1000" value="100000"></label><label>Months until you pay<input class="num" id="months" type="number" min="1" max="24" value="6"></label><label>Rate today, ₹<input class="num" id="spot" type="number" min="1" step="0.1" value="90"></label></div>
+<div class="form"><label>Rupee interest, %<input class="num" id="ri" type="number" step="0.1" min="0" max="30" value="6"></label><label>Dollar interest, %<input class="num" id="di" type="number" step="0.1" min="0" max="30" value="4"></label><label>Yearly ups and downs, %<input class="num" id="vol" type="number" step="0.5" min="1" max="50" value="5"></label></div>
+<p class="note">These starting numbers are examples, not market quotes. Put in the rates your bank gives you.</p>
+<div class="ctl"><div class="in"><label for="end">Rate on the day you pay</label><output id="eo"></output><input type="range" id="end" min="-15" max="15" step="1" value="6"></div><div class="in"><label for="share">Part covered in the second choice</label><output id="so"></output><input type="range" id="share" min="10" max="90" step="10" value="50"></div></div>
+<p id="ans" aria-live="polite"></p>
+<ul class="bars" id="now" style="max-width:760px"></ul></section>
+<section><h2>The range of outcomes</h2><p>What you pay in total, in ₹ lakh, if the dollar ends lower or higher than today.</p>
+<div class="sc"><table><thead><tr><th>Choice</th><th>10% lower</th><th>5% lower</th><th>Same</th><th>5% higher</th><th>10% higher</th></tr></thead><tbody id="tab"></tbody></table></div></section>
+<section><h2>How to choose</h2>
+<ol><li><b>Do nothing</b> if the payment is small or you also earn dollars that cancel it out.</li><li><b>Cover part</b> if you can live with some movement and don’t want to regret a full lock.</li><li><b>Use a forward</b> if your profit margin is thin and you need to know the cost today.</li><li><b>Buy an option</b> if the order itself may not happen. You pay a fee, and you can walk away.</li></ol>
+<p>A forward above today’s rate is not the bank’s forecast. It comes from the gap between the two interest rates, and many people read it wrongly.</p>
+<p class="note">Bank margins are not included, so real quotes will be a little worse. This is a learning tool, not advice. Built with Claude in December 2026.</p></section>
+</main>
+<footer><div class="w"><a href="https://ayushr560.github.io/Ayushr560/">Back to the portfolio</a></div></footer>
+<script src="hedge.js"></script>
+<script>
+const $ = id => document.getElementById(id), lakh = x => (x / 1e5).toLocaleString('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const CHOICES = [['none', 'Do nothing'], ['part', 'Cover part'], ['forward', 'Forward for all of it'], ['option', 'Option for all of it']];
+function draw() {
+  const fields = ['amt', 'months', 'spot', 'ri', 'di', 'vol'];
+  if (fields.some(id => !$(id).value || !$(id).checkValidity())) { $('ans').textContent = 'Please check the numbers above.'; return; }
+  const amount = +$('amt').value;
+  const input = { spot: +$('spot').value, months: +$('months').value, rupee: $('ri').value / 100, dollar: $('di').value / 100, volatility: $('vol').value / 100, share: $('share').value / 100 };
+  const move = +$('end').value, end = input.spot * (1 + move / 100), c = costs(input, end);
+  $('eo').textContent = '₹' + end.toFixed(2); $('so').textContent = $('share').value + '%';
+  const best = CHOICES.reduce((a, b) => c[b[0]] < c[a[0]] - 1e-9 ? b : a), diff = (c.none - c.forward) * amount;
+  $('ans').textContent = `The forward locks ₹${c.forward.toFixed(2)}. At this rate, locking ${diff >= 0 ? 'saves' : 'costs'} ₹${lakh(Math.abs(diff))} lakh against doing nothing.`;
+  const max = Math.max(...CHOICES.map(([k]) => c[k]));
+  $('now').innerHTML = CHOICES.map(([k, t]) => `<li class="${k === best[0] ? 'pick' : ''}"><span>${t}${k === best[0] ? ' (cheapest here)' : ''}</span><b>₹${lakh(c[k] * amount)} lakh</b><div><i style="left:0;width:${100 * c[k] / max}%"></i></div></li>`).join('');
+  $('tab').innerHTML = CHOICES.map(([k, t]) => `<tr><td>${t}</td>${[-10, -5, 0, 5, 10].map(m => `<td>${lakh(costs(input, input.spot * (1 + m / 100))[k] * amount)}</td>`).join('')}</tr>`).join('');
+}
+for (const el of document.querySelectorAll('input')) el.oninput = draw;
+draw();
+</script>
+</body>
+</html>

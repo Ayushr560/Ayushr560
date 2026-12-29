@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is my money? A refund tracker</title>
+<meta name="description" content="When must a failed payment come back, and what is due if it is late? A tracker built on the RBI rule of 24 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="https://ayushr560.github.io/Ayushr560/">Ayush Raj</a><a href="https://github.com/Ayushr560/Ayushr560/tree/main/projects/refund-tracker">Code</a></nav>
+<header class="top"><div class="w"><h1>Payment failed. Where is my money?</h1><p>The Reserve Bank of India sets a date for its return, and a daily payment when it is late. A failed payment message rarely mentions either. This tracker shows both, using the rules issued on 24 December 2026.</p><ul class="res"><li><b>1 or 5 days</b>to return the money, depending on how you paid</li><li><b>₹100 a day</b>after that, without having to ask</li></ul></div></header>
+<main class="w">
+<section><h2>Check a payment</h2>
+<div class="form"><label>What failed?<select id="type"></select></label><label>When did you pay?<input class="num" style="width:180px" type="date" id="paid"></label><label>Is the money back?<select id="back"><option value="">Not yet</option><option value="1">Yes</option></select></label><label id="rl" hidden>When?<input class="num" style="width:180px" type="date" id="ret"></label></div>
+<div class="phone" aria-live="polite"><p id="what" style="margin:0;font-size:15px;color:var(--grey)"></p><p id="main" style="font-size:24px;font-weight:800;line-height:1.2"></p><p id="more" style="font-size:16px"></p><p id="owed" style="font-size:16px;font-weight:700"></p></div>
+<p class="note">For payments inside India that failed for a reason that was not your fault. This is a design project, not legal advice. <a href="https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13807">Read the RBI rule</a>, checked on 29 December 2026.</p></section>
+<section><h2>What I decided, and why</h2>
+<ol><li><b>Show a date.</b> “5 to 7 working days” makes people count. The rule uses calendar days, so the app can name the day.</li><li><b>Say when to do nothing.</b> While there is still time, the most useful line is that no action is needed.</li><li><b>Don’t push “pay again”.</b> While the first payment is open, that button invites people to pay twice.</li><li><b>Show the ₹100 count.</b> It costs the bank or the app money, and hiding it costs trust.</li></ol></section>
+<section><h2>The case that is easy to get wrong</h2>
+<p>For a transfer to a person, the rule gives the compensation to the one who should have received the money, and not to the one who sent it. If the screen does not say this, both will expect it. Choose “UPI transfer to a person” above to see how the screen handles it.</p></section>
+<section><h2>What comes next</h2><p>I have not tested this with users yet. I would ask five people about their last failed payment before building more. The number to watch is support contacts for each 1,000 failed payments.</p>
+<div class="act"><a href="https://github.com/Ayushr560/Ayushr560/blob/main/projects/refund-tracker/SPEC.md">Read the spec</a></div><p class="note">Built with Claude in December 2026.</p></section>
+</main>
+<footer><div class="w"><a href="https://ayushr560.github.io/Ayushr560/">Back to the portfolio</a></div></footer>
+<script src="rules.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const local = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const today = local(new Date()), nice = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const days = n => n + (n === 1 ? ' day' : ' days');
+for (const k in RULES) $('type').add(new Option(RULES[k].name, k));
+$('paid').max = $('ret').max = today;
+$('paid').value = toDate(toDay(today) - 7); $('ret').value = today;
+
+function draw() {
+  $('rl').hidden = !$('back').value;
+  const rule = RULES[$('type').value], paid = $('paid').value, ret = $('back').value ? $('ret').value : '';
+  $('what').textContent = rule.name + '. ' + rule.wrong + '.';
+  if (!paid || ($('back').value && !ret)) { $('main').textContent = 'Choose a date'; $('more').textContent = $('owed').textContent = ''; return; }
+  const r = check($('type').value, paid, today, ret);
+  if (r.error) { $('main').textContent = r.error; $('more').textContent = $('owed').textContent = ''; return; }
+  const text = {
+    waiting: [r.left ? `Your money should be back by ${nice(r.due)}` : 'Your money should be back today', 'You don’t need to do anything until then. Please don’t pay again before you have checked with the other side.'],
+    late: [`Your money is ${days(r.late)} late`, `It was due on ${nice(r.due)}. Complain in your payment app or to your bank. The deadline has passed, so you can also go to the RBI Ombudsman.`],
+    returned: ['Your money came back on time', `The last day was ${nice(r.due)}.`],
+    returned_late: [`Your money came back ${days(r.late)} late`, `It was due on ${nice(r.due)}.`],
+  }[r.state];
+  $('main').textContent = text[0]; $('more').textContent = text[1];
+  $('owed').textContent = r.owed ? `₹${r.owed.toLocaleString('en-IN')} is due${ret ? '' : ' so far'}. ` + (rule.transfer ? 'For a transfer, it goes to the person who should have received the money.' : 'It should be added to your account without you asking.') : '';
+}
+for (const id of ['type', 'paid', 'back', 'ret']) $(id).onchange = draw;
+draw();
+</script>
+</body>
+</html>

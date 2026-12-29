@@ -1,6 +1,6 @@
 # Ayush Raj
 
-Finance and strategy, with working products to show for it. MBA in Finance, IIM Kozhikode. I work in FP&A.
+I work in finance and build products for problems I have seen up close. MBA in Finance, IIM Kozhikode. My day job is in FP&A.
 
 **[Open the portfolio: every project runs in your browser](https://ayushr560.github.io/Ayushr560/)** · [LinkedIn](https://www.linkedin.com/in/ayush-raj-iimk)
 
@@ -13,6 +13,7 @@ Finance and strategy, with working products to show for it. MBA in Finance, IIM 
 | Strategy and M&A | **[Case studies](projects/case-studies)** | Merger math on HDFC, a travel product and a solar business. [Live page](https://ayushr560.github.io/Ayushr560/projects/case-studies/) |
 | A problem solved for real users | **[Cohort tracker](projects/cohort-tracker)** | Who is free, and whose turn it is. [Try it](https://ayushr560.github.io/Ayushr560/projects/cohort-tracker/) |
 | Payments and finance operations | **[Payment reconciliation](projects/payment-reconciliation)** | [Product brief](projects/payment-reconciliation/PRD.md), [SQL rules](projects/payment-reconciliation/checks.sql), [live page](https://ayushr560.github.io/Ayushr560/projects/payment-reconciliation/) |
+| Payments regulation | **[Refund tracker](projects/refund-tracker)** | [Spec](projects/refund-tracker/SPEC.md) for one screen, built on the RBI rule of 24 December 2026. [Try it](https://ayushr560.github.io/Ayushr560/projects/refund-tracker/) |
 | Fintech and machine learning | **[Card fraud detection](projects/fraud-detection)** | What it costs to catch one more fraud. [Try it](https://ayushr560.github.io/Ayushr560/projects/fraud-detection/) |
 | Data and SQL | **[Grocery sales in SQL](projects/sales-analytics)** | Six queries and a [dashboard](https://ayushr560.github.io/Ayushr560/projects/sales-analytics/) |
 | FP&A | **[Budget variance engine](projects/variance-engine)** | Why profit missed the budget. [Try it](https://ayushr560.github.io/Ayushr560/projects/variance-engine/) |
@@ -21,6 +22,7 @@ Finance and strategy, with working products to show for it. MBA in Finance, IIM 
 
 ## Also here
 
+- **[Currency hedge](projects/currency-hedge)**: four ways to handle a dollar payment. [Demo](https://ayushr560.github.io/Ayushr560/projects/currency-hedge/)
 - **[QR self-checkout](projects/self-checkout)**: a 2022 design, with a queue simulation that tests it. [Demo](https://ayushr560.github.io/Ayushr560/projects/self-checkout/)
 - **[My Learning](projects/my-learning)**: one short lesson a day, with recall and spaced review. [Demo](https://ayushr560.github.io/Ayushr560/projects/my-learning/)
 - **[My Space](projects/my-space)**: tasks, goals, ideas and records in one quiet app. [Demo](https://ayushr560.github.io/Ayushr560/projects/my-space/)
